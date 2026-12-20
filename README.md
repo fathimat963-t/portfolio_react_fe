@@ -2,6 +2,10 @@
 
 A responsive personal portfolio for **Fathima T.**, an aspiring MERN Stack Developer. The site uses a dark navy and violet visual theme, animated UI, a Three.js portrait scene, project showcases, and an EmailJS-powered contact form.
 
+- **Live portfolio:** https://lnkd.in/gr3eT8dP
+- **GitHub repository:** https://github.com/fathimat963-t/portfolio_react_fe
+- **Technical document:** [TECHNICAL_DOCUMENT.md](./TECHNICAL_DOCUMENT.md)
+
 ## Features
 
 - Responsive navigation with smooth scrolling and a mobile menu.

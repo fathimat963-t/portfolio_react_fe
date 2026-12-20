@@ -24,87 +24,33 @@ import SceneLoader from '../ui/SceneLoader'
 const PortraitScene = lazy(() => import('../canvas/PortraitScene'))
 
 const portraitTechBadges = [
-  {
-    name: 'React.js',
-    icon: SiReact,
-    color: 'text-cyan-300',
-    placement: 'left-[20%] top-[8%] -translate-x-1/2 -translate-y-1/2',
-    delay: 0,
-    duration: 4.8,
-  },
-  {
-    name: 'MongoDB',
-    icon: SiMongodb,
-    color: 'text-emerald-300',
-    placement: 'right-[20%] top-[8%] translate-x-1/2 -translate-y-1/2',
-    delay: 0.7,
-    duration: 5.4,
-  },
-  {
-    name: 'GitHub',
-    icon: SiGithub,
-    color: 'text-violet-200',
-    placement: 'left-[5%] top-[32%] -translate-x-1/2 -translate-y-1/2',
-    delay: 1.1,
-    duration: 5.1,
-  },
-  {
-    name: 'JavaScript',
-    icon: SiJavascript,
-    color: 'text-yellow-300',
-    placement: 'right-[5%] top-[32%] translate-x-1/2 -translate-y-1/2',
-    delay: 0.4,
-    duration: 4.6,
-  },
-  {
-    name: 'HTML',
-    icon: SiHtml5,
-    color: 'text-orange-300',
-    placement: 'left-1/2 top-[2%] -translate-x-1/2 -translate-y-1/2',
-    delay: 0.2,
-    duration: 5.2,
-  },
-  {
-    name: 'CSS',
-    icon: SiCss,
-    color: 'text-sky-300',
-    placement: 'right-[5%] top-[68%] translate-x-1/2 -translate-y-1/2',
-    delay: 0.8,
-    duration: 5,
-  },
-  {
-    name: 'Tailwind CSS',
-    icon: SiTailwindcss,
-    color: 'text-cyan-300',
-    placement: 'left-[20%] bottom-[8%] -translate-x-1/2 translate-y-1/2',
-    delay: 1,
-    duration: 5.3,
-  },
-  {
-    name: 'Node.js',
-    icon: SiNodedotjs,
-    color: 'text-green-300',
-    placement: 'right-[20%] bottom-[8%] translate-x-1/2 translate-y-1/2',
-    delay: 0.6,
-    duration: 4.9,
-  },
-  {
-    name: 'Bootstrap',
-    icon: SiBootstrap,
-    color: 'text-violet-300',
-    placement: 'left-[5%] top-[68%] -translate-x-1/2 -translate-y-1/2',
-    delay: 0.9,
-    duration: 5.2,
-  },
-  {
-    name: 'Express.js',
-    icon: SiExpress,
-    color: 'text-slate-200',
-    placement: 'left-1/2 bottom-[2%] -translate-x-1/2 translate-y-1/2',
-    delay: 1.3,
-    duration: 5.5,
-  },
+  { name: 'React.js', icon: SiReact, color: 'text-cyan-300', placement: 'left-[20%] top-[8%]' },
+  { name: 'MongoDB', icon: SiMongodb, color: 'text-emerald-300', placement: 'right-[20%] top-[8%]' },
+  { name: 'GitHub', icon: SiGithub, color: 'text-violet-200', placement: 'left-[5%] top-[32%]' },
+  { name: 'JavaScript', icon: SiJavascript, color: 'text-yellow-300', placement: 'right-[5%] top-[32%]' },
+  { name: 'HTML', icon: SiHtml5, color: 'text-orange-300', placement: 'left-1/2 top-[2%]' },
+  { name: 'CSS', icon: SiCss, color: 'text-sky-300', placement: 'right-[5%] top-[68%]' },
+  { name: 'Tailwind CSS', icon: SiTailwindcss, color: 'text-cyan-300', placement: 'left-[20%] bottom-[8%]' },
+  { name: 'Node.js', icon: SiNodedotjs, color: 'text-green-300', placement: 'right-[20%] bottom-[8%]' },
+  { name: 'Bootstrap', icon: SiBootstrap, color: 'text-violet-300', placement: 'left-[5%] top-[68%]' },
+  { name: 'Express.js', icon: SiExpress, color: 'text-slate-200', placement: 'left-1/2 bottom-[2%]' },
 ]
+
+const typingContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: { delayChildren: 0.65, staggerChildren: 0.085 },
+  },
+}
+
+const typingLetterVariants = {
+  hidden: { opacity: 0, y: 8 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.2, ease: 'easeOut' },
+  },
+}
 
 const containerVariants = {
   hidden: { opacity: 0, x: -32 },
@@ -128,25 +74,8 @@ const itemVariants = {
   },
 }
 
-const typingContainerVariants = {
-  hidden: {},
-  visible: {
-    transition: { delayChildren: 0.65, staggerChildren: 0.085 },
-  },
-}
-
-const typingLetterVariants = {
-  hidden: { opacity: 0, y: 8 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.2, ease: 'easeOut' },
-  },
-}
-
 export default function Hero() {
   const displayName = PERSONAL_INFO.name.replace(/\s+/, '.')
-
   const scrollToSection = (id) => {
     const el = document.getElementById(id)
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -157,12 +86,6 @@ export default function Hero() {
       id="home"
       className="relative min-h-screen flex items-center pt-28 pb-16 lg:pt-32 lg:pb-20 overflow-hidden"
     >
-      {/* Subtle decorative grid */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-grid-pattern [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_75%)] opacity-60"
-        aria-hidden="true"
-      />
-
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column: Intro Copy */}
@@ -172,7 +95,6 @@ export default function Hero() {
             animate="visible"
             className="lg:col-span-6 text-center lg:text-left flex flex-col items-center lg:items-start"
           >
-            {/* Status Pill */}
             <motion.div
               variants={itemVariants}
               className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-400/25 backdrop-blur-md mb-6"
@@ -194,7 +116,7 @@ export default function Hero() {
               <motion.span
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.65, delay: 0.3 }}
                 className="inline-block"
               >
                 Hi, I&apos;m{' '}
@@ -210,12 +132,7 @@ export default function Hero() {
                 }}
                 className="block bg-gradient-to-r from-violet-300 via-purple-300 to-pink-300 bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(217,70,239,0.25)] sm:ml-2 sm:inline"
               >
-                <motion.span
-                  initial="hidden"
-                  animate="visible"
-                  variants={typingContainerVariants}
-                  aria-hidden="true"
-                >
+                <motion.span initial="hidden" animate="visible" variants={typingContainerVariants}>
                   {displayName.split('').map((character, index) => (
                     <motion.span
                       key={`${character}-${index}`}
@@ -240,11 +157,7 @@ export default function Hero() {
                     key={`${word}-${index}`}
                     initial={{ opacity: 0, x: -18 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      duration: 0.45,
-                      delay: 0.9 + index * 0.1,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
+                    transition={{ duration: 0.45, delay: 0.9 + index * 0.1 }}
                   >
                     {word}
                   </motion.span>
@@ -342,38 +255,28 @@ export default function Hero() {
               transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
               className="pointer-events-none absolute -inset-x-[4%] -top-[4%] z-10 h-[108%]"
             >
-              {portraitTechBadges.map(({ name, icon: Icon, color, placement, delay, duration }) => (
+              {portraitTechBadges.map(({ name, icon: Icon, color, placement }, index) => (
                 <motion.div
                   key={name}
                   title={name}
                   initial={{ opacity: 0, scale: 0.7, y: 12 }}
-                  animate={{
-                    opacity: 1,
-                    scale: 1,
-                    y: [0, -8, 0],
-                  }}
+                  animate={{ opacity: 1, scale: 1, y: [0, -8, 0] }}
                   transition={{
-                    opacity: { duration: 0.5, delay: 0.7 + delay },
-                    scale: { duration: 0.5, delay: 0.7 + delay },
-                    y: { duration, delay, repeat: Infinity, ease: 'easeInOut' },
+                    opacity: { duration: 0.5, delay: 0.7 + index * 0.12 },
+                    scale: { duration: 0.5, delay: 0.7 + index * 0.12 },
+                    y: { duration: 4.8 + (index % 4) * 0.2, repeat: Infinity, ease: 'easeInOut' },
                   }}
-                  whileHover={{ scale: 1.1, rotateX: 8, rotateY: -8 }}
-                  style={{ transformPerspective: 700 }}
                   className={`pointer-events-auto absolute inline-flex h-9 w-9 items-center justify-center rounded-full border border-violet-300/25 bg-slate-950/65 shadow-[0_6px_20px_rgba(76,29,149,0.24),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl sm:h-10 sm:w-10 ${placement}`}
                 >
                   <motion.span
                     animate={{ rotate: -360 }}
                     transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
-                    className="flex items-center justify-center"
                   >
-                    <Icon className={`h-4 w-4 shrink-0 drop-shadow-[0_0_8px_currentColor] sm:h-[18px] sm:w-[18px] ${color}`} />
+                    <Icon className={`h-4 w-4 sm:h-[18px] sm:w-[18px] ${color}`} />
                   </motion.span>
                 </motion.div>
               ))}
             </motion.div>
-
-            {/* Subtle interaction hint */}
-         
           </motion.div>
         </div>
 

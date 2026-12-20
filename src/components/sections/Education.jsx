@@ -21,7 +21,6 @@ export default function Education() {
 
         {/* Vertical Timeline */}
         <div className="relative">
-          {/* Glowing Vertical Line */}
           <div
             className="absolute left-5 md:left-1/2 md:-translate-x-px top-2 bottom-2 w-0.5 bg-gradient-to-b from-violet-500 via-blue-500 to-violet-500/20"
             aria-hidden="true"

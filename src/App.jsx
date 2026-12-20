@@ -18,12 +18,10 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen text-slate-100 overflow-x-clip">
-        {/* Lazy-loaded 3D Animated Particle Starfield */}
         <Suspense fallback={null}>
           <ParticleBackground />
         </Suspense>
 
-        {/* Subtle ambient CSS glows for rich depth */}
         <div
           className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-grid-pattern"
           aria-hidden="true"

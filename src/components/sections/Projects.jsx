@@ -18,29 +18,22 @@ import SectionHeader from '../ui/SectionHeader'
 import GlowCard from '../ui/GlowCard'
 import { PROJECTS } from '../../data/portfolioData'
 
-function TiltProjectCard({ project, index }) {
+function ProjectCard({ project, index }) {
 
   const cardRef = useRef(null)
   const [notice, setNotice] = useState('')
-
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
-
   const smoothX = useSpring(mouseX, { stiffness: 220, damping: 22 })
   const smoothY = useSpring(mouseY, { stiffness: 220, damping: 22 })
-
   const rotateX = useTransform(smoothY, [-0.5, 0.5], [7, -7])
   const rotateY = useTransform(smoothX, [-0.5, 0.5], [-7, 7])
 
-  const handleMouseMove = (e) => {
+  const handleMouseMove = (event) => {
     if (!cardRef.current) return
-
     const rect = cardRef.current.getBoundingClientRect()
-    const xPct = (e.clientX - rect.left) / rect.width - 0.5
-    const yPct = (e.clientY - rect.top) / rect.height - 0.5
-
-    mouseX.set(xPct)
-    mouseY.set(yPct)
+    mouseX.set((event.clientX - rect.left) / rect.width - 0.5)
+    mouseY.set((event.clientY - rect.top) / rect.height - 0.5)
   }
 
   const handleMouseLeave = () => {
@@ -75,136 +68,129 @@ function TiltProjectCard({ project, index }) {
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: 'preserve-3d',
-        }}
+        style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
         className="h-full will-change-transform"
       >
         <GlowCard className="h-full flex flex-col group">
-          <div className="relative aspect-video w-full overflow-hidden border-b border-white/[0.08]">
-            <div
-              className={`absolute inset-0 bg-gradient-to-tr ${project.accent} opacity-35 group-hover:opacity-15 transition-opacity duration-500 z-10 pointer-events-none`}
-            />
-
-            <img
-              src={project.image}
-              alt={`${project.title} project preview`}
-              loading="lazy"
-              className="block h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-
-            <span className="absolute top-3.5 left-3.5 z-20 px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold text-white bg-[#060917]/75 backdrop-blur-md border border-white/[0.15]">
-              {String(index + 1).padStart(2, '0')}
+        <div className="relative aspect-video w-full overflow-hidden border-b border-white/[0.08]">
+          <div
+            className={`pointer-events-none absolute inset-0 z-10 bg-gradient-to-tr ${project.accent} opacity-35 transition-opacity duration-500 group-hover:opacity-15`}
+          />
+          <img
+            src={project.image}
+            alt={`${project.title} project preview`}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+          <span className="absolute left-3.5 top-3.5 z-20 rounded-lg border border-white/15 bg-[#060917]/75 px-2.5 py-1 text-[11px] font-mono font-semibold text-white backdrop-blur-md">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          {project.demo && (
+            <span className="absolute right-3.5 top-3.5 z-20 inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/30 bg-[#060917]/75 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-emerald-200 backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              Live
             </span>
+          )}
+        </div>
 
-            {project.demo && (
-              <span className="absolute top-3.5 right-3.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider text-emerald-200 bg-[#060917]/75 backdrop-blur-md border border-emerald-400/30">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                Live
-              </span>
-            )}
-          </div>
+        <div className="flex flex-col flex-1 p-6">
+          <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-violet-300">
+            {project.subtitle}
+          </span>
 
-          <div className="flex flex-col flex-1 p-6">
-            <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-violet-300">
-              {project.subtitle}
-            </span>
+          <h3 className="mt-1.5 text-xl font-bold text-white group-hover:text-gradient transition-all">
+            {project.title}
+          </h3>
 
-            <h3 className="mt-1.5 text-xl font-bold text-white group-hover:text-gradient transition-all">
-              {project.title}
-            </h3>
+          <p className="mt-3 text-sm text-slate-400 leading-relaxed flex-1">
+            {project.description}
+          </p>
 
-            <p className="mt-3 text-sm text-slate-400 leading-relaxed flex-1">
-              {project.description}
-            </p>
-
-            <div className="mt-5 flex flex-wrap gap-1.5">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-2.5 py-1 rounded-lg text-[11px] font-mono text-violet-100 bg-gradient-to-r from-violet-500/15 via-purple-500/10 to-blue-500/15 border border-violet-400/25"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            {notice && (
-              <p
-                role="status"
-                className="mt-3 px-3 py-1.5 rounded-lg text-[11px] font-mono text-sky-200 bg-blue-500/10 border border-blue-400/25"
+          <div className="mt-5 flex flex-wrap gap-1.5">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="px-2.5 py-1 rounded-lg text-[11px] font-mono text-violet-100 bg-gradient-to-r from-violet-500/15 via-purple-500/10 to-blue-500/15 border border-violet-400/25"
               >
-                {notice}
-              </p>
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          {notice && (
+            <p
+              role="status"
+              className="mt-3 px-3 py-1.5 rounded-lg text-[11px] font-mono text-sky-200 bg-blue-500/10 border border-blue-400/25"
+            >
+              {notice}
+            </p>
+          )}
+
+          <div className="mt-5 pt-5 border-t border-white/[0.08] flex flex-wrap items-center gap-2.5">
+            {project.demo ? (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 min-w-[110px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-white btn-primary"
+              >
+                <FaExternalLinkAlt className="w-3 h-3" />
+                Live Demo
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => handlePlaceholderClick('Live Demo')}
+                className="flex-1 min-w-[110px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 bg-white/[0.03] border border-dashed border-white/[0.14] hover:border-violet-400/40 hover:text-slate-200 transition-colors cursor-pointer"
+              >
+                <FaClock className="w-3 h-3" />
+                Demo Soon
+              </button>
             )}
 
-            <div className="mt-5 pt-5 border-t border-white/[0.08] flex flex-wrap items-center gap-2.5">
-              {project.demo ? (
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 min-w-[110px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-white btn-primary"
-                >
-                  <FaExternalLinkAlt className="w-3 h-3" />
-                  Live Demo
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => handlePlaceholderClick('Live Demo')}
-                  className="flex-1 min-w-[110px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 bg-white/[0.03] border border-dashed border-white/[0.14] hover:border-violet-400/40 hover:text-slate-200 transition-colors cursor-pointer"
-                >
-                  <FaClock className="w-3 h-3" />
-                  Demo Soon
-                </button>
-              )}
+            {project.github ? (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 min-w-[100px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 btn-secondary"
+              >
+                <FaGithub className="w-3.5 h-3.5" />
+                GitHub
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => handlePlaceholderClick('GitHub')}
+                className="flex-1 min-w-[100px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 bg-white/[0.03] border border-dashed border-white/[0.14] hover:border-violet-400/40 hover:text-slate-200 transition-colors cursor-pointer"
+              >
+                <FaGithub className="w-3.5 h-3.5" />
+                GitHub Soon
+              </button>
+            )}
 
-              {project.github ? (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 min-w-[100px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 btn-secondary"
-                >
-                  <FaGithub className="w-3.5 h-3.5" />
-                  GitHub
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => handlePlaceholderClick('GitHub')}
-                  className="flex-1 min-w-[100px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 bg-white/[0.03] border border-dashed border-white/[0.14] hover:border-violet-400/40 hover:text-slate-200 transition-colors cursor-pointer"
-                >
-                  <FaGithub className="w-3.5 h-3.5" />
-                  GitHub Soon
-                </button>
-              )}
-
-              {project.linkedinPost ? (
-                <a
-                  href={project.linkedinPost}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 min-w-[115px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-sky-200 bg-blue-500/15 border border-blue-400/30 hover:bg-blue-500/25 transition-all"
-                >
-                  <FaLinkedinIn className="w-3.5 h-3.5" />
-                  LinkedIn Post
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => handlePlaceholderClick('LinkedIn Post')}
-                  className="flex-1 min-w-[115px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 bg-white/[0.03] border border-dashed border-white/[0.14] hover:border-blue-400/40 hover:text-slate-200 transition-colors cursor-pointer"
-                >
-                  <FaLinkedinIn className="w-3.5 h-3.5" />
-                  LinkedIn Post Soon
-                </button>
-              )}
-            </div>
+            {project.linkedinPost ? (
+              <a
+                href={project.linkedinPost}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 min-w-[115px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-sky-200 bg-blue-500/15 border border-blue-400/30 hover:bg-blue-500/25 transition-all"
+              >
+                <FaLinkedinIn className="w-3.5 h-3.5" />
+                LinkedIn Post
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => handlePlaceholderClick('LinkedIn Post')}
+                className="flex-1 min-w-[115px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 bg-white/[0.03] border border-dashed border-white/[0.14] hover:border-blue-400/40 hover:text-slate-200 transition-colors cursor-pointer"
+              >
+                <FaLinkedinIn className="w-3.5 h-3.5" />
+                LinkedIn Post Soon
+              </button>
+            )}
           </div>
+        </div>
         </GlowCard>
       </motion.div>
     </motion.article>
@@ -268,7 +254,7 @@ export default function Projects() {
                 }}
                 className="touch-pan-y"
               >
-                <TiltProjectCard
+                <ProjectCard
                   project={PROJECTS[activeIndex]}
                   index={activeIndex}
                 />

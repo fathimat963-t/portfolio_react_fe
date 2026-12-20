@@ -40,9 +40,7 @@ function SkillCard({ skill, index }) {
           <div className="flex items-center justify-between gap-3">
             <div
               className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-violet-500/10 via-purple-500/5 to-blue-500/10 border border-white/[0.1] transition-transform duration-300 group-hover:scale-110"
-              style={{
-                boxShadow: `0 0 24px -6px ${skill.glow}`,
-              }}
+              style={{ boxShadow: `0 0 24px -6px ${skill.glow}` }}
             >
               <Icon className="w-6 h-6" style={{ color: skill.color }} />
             </div>

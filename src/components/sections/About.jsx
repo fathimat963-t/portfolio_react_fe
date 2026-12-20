@@ -42,7 +42,6 @@ export default function About() {
                   about-fathima.T
                 </span>
               </div>
-
               <div className="space-y-4 text-slate-300 leading-relaxed text-[15px] sm:text-base">
                 <p>
                   Hello! I&apos;m{' '}

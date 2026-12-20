@@ -21,7 +21,7 @@ export const PERSONAL_INFO = {
   intro:
     'I build thoughtful, responsive web experiences and am growing my skills across the MERN stack. I bring a curious mindset, a foundation in mathematics, and a love of turning ideas into useful products.',
   location: 'Kollam, Kerala, India',
-  email: 'fathimat963@gamil.com',
+  email: 'fathimat963@gmail.com',
   phone: '9207789972',
   github: 'https://github.com/fathimat963-t',
   linkedin: 'https://www.linkedin.com/in/fathimat2005/',
