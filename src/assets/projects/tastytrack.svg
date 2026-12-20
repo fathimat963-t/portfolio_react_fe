@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="tt-bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050816" />
+      <stop offset="50%" stop-color="#0c1230" />
+      <stop offset="100%" stop-color="#140d2d" />
+    </linearGradient>
+    <radialGradient id="tt-glow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 180) scale(380 280)">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="tt-glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1040 500) scale(420 300)">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="tt-glow3" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 180) scale(260 220)">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="tt-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="55%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <linearGradient id="tt-warm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb923c" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    <linearGradient id="tt-frame" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#94a3b8" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.4" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#tt-bg)" />
+  <rect width="1280" height="720" fill="url(#tt-glow1)" />
+  <rect width="1280" height="720" fill="url(#tt-glow2)" />
+  <rect width="1280" height="720" fill="url(#tt-glow3)" />
+
+  <!-- Subtle background grid -->
+  <g stroke="rgba(148,163,184,0.06)" stroke-width="1">
+    <path d="M0 144 H1280 M0 288 H1280 M0 432 H1280 M0 576 H1280" />
+    <path d="M256 0 V720 M512 0 V720 M768 0 V720 M1024 0 V720" />
+  </g>
+
+  <!-- Main Glass Browser Window -->
+  <rect x="96" y="64" width="1088" height="592" rx="28" fill="rgba(10,16,38,0.82)" stroke="url(#tt-frame)" stroke-width="2" />
+
+  <!-- Top Navbar inside App -->
+  <rect x="96" y="64" width="1088" height="70" rx="28" fill="rgba(15,23,52,0.72)" />
+  <rect x="96" y="106" width="1088" height="28" fill="rgba(15,23,52,0.72)" />
+  <line x1="96" y1="134" x2="1184" y2="134" stroke="rgba(148,163,184,0.14)" stroke-width="1.5" />
+
+  <!-- Brand -->
+  <rect x="134" y="83" width="34" height="34" rx="10" fill="url(#tt-warm)" />
+  <path d="M143 102 C143 96 159 96 159 102 Z" fill="#fff" />
+  <rect x="142" y="104" width="18" height="4" rx="2" fill="#fff" />
+  <text x="180" y="107" fill="#f8fafc" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="0.3">TastyTrack</text>
+
+  <!-- Nav links -->
+  <text x="410" y="105" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="500">Restaurants</text>
+  <text x="525" y="105" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="15">Orders</text>
+  <text x="605" y="105" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="15">Track Order</text>
+  <text x="720" y="105" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="15">Offers</text>
+  <text x="795" y="105" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="15">Help</text>
+  <text x="860" y="105" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="15">Contact</text>
+  <rect x="1050" y="82" width="96" height="36" rx="12" fill="url(#tt-accent)" />
+  <text x="1098" y="106" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600">Login</text>
+
+  <!-- Hero Banner -->
+  <rect x="134" y="164" width="668" height="196" rx="22" fill="rgba(22,31,66,0.72)" stroke="rgba(167,139,250,0.22)" stroke-width="1.5" />
+  <rect x="166" y="192" width="132" height="26" rx="13" fill="rgba(251,146,60,0.18)" stroke="rgba(251,146,60,0.45)" />
+  <text x="232" y="210" text-anchor="middle" fill="#fdba74" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">FAST DELIVERY</text>
+  <text x="166" y="256" fill="#ffffff" font-family="Space Grotesk, Inter, sans-serif" font-size="36" font-weight="700">Fresh Food, Fast Track</text>
+  <text x="166" y="286" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="15">Explore restaurants, offers, and live order tracking.</text>
+  <rect x="166" y="306" width="150" height="34" rx="10" fill="url(#tt-warm)" />
+  <text x="241" y="328" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">Order Now</text>
+  <!-- Stylized glowing bowl/burger emblem -->
+  <circle cx="705" cy="262" r="64" fill="rgba(139,92,246,0.16)" stroke="rgba(251,146,60,0.4)" stroke-width="2" />
+  <circle cx="705" cy="262" r="46" fill="rgba(251,146,60,0.14)" />
+  <path d="M674 260 C674 238 736 238 736 260 Z" fill="#fb923c" />
+  <rect x="670" y="264" width="70" height="9" rx="4.5" fill="#4ade80" />
+  <rect x="672" y="276" width="66" height="10" rx="5" fill="#a855f7" />
+  <path d="M676 289 H734 C734 297 726 300 705 300 C684 300 676 297 676 289 Z" fill="#fdba74" />
+
+  <!-- Track Order Side Panel -->
+  <rect x="826" y="164" width="320" height="196" rx="22" fill="rgba(17,25,54,0.78)" stroke="rgba(56,189,248,0.28)" stroke-width="1.5" />
+  <text x="856" y="200" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" letter-spacing="1">LIVE ORDER TRACK</text>
+  <text x="856" y="226" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="700">On the way to you</text>
+  <!-- Progress line -->
+  <line x1="864" y1="268" x2="1108" y2="268" stroke="rgba(148,163,184,0.25)" stroke-width="5" stroke-linecap="round" />
+  <line x1="864" y1="268" x2="1028" y2="268" stroke="url(#tt-accent)" stroke-width="5" stroke-linecap="round" />
+  <circle cx="864" cy="268" r="8" fill="#8b5cf6" />
+  <circle cx="946" cy="268" r="8" fill="#a855f7" />
+  <circle cx="1028" cy="268" r="10" fill="#38bdf8" />
+  <circle cx="1028" cy="268" r="16" fill="#38bdf8" fill-opacity="0.22" />
+  <circle cx="1108" cy="268" r="8" fill="#334155" stroke="#64748b" stroke-width="2" />
+  <text x="852" y="298" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">Placed</text>
+  <text x="928" y="298" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">Cooking</text>
+  <text x="1008" y="298" fill="#38bdf8" font-family="Inter, sans-serif" font-size="11" font-weight="600">Rider</text>
+  <text x="1084" y="298" fill="#64748b" font-family="Inter, sans-serif" font-size="11">Arrived</text>
+  <!-- Location pin badge -->
+  <rect x="856" y="314" width="260" height="28" rx="8" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.28)" stroke-width="1" />
+  <circle cx="874" cy="328" r="5" fill="#38bdf8" />
+  <text x="888" y="332" fill="#bae6fd" font-family="JetBrains Mono, monospace" font-size="11">ETA: 18 min • Track Live</text>
+
+  <!-- Section heading -->
+  <text x="134" y="398" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="700">Popular Restaurants</text>
+  <text x="1146" y="398" text-anchor="end" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="12">OFFERS • 30% OFF</text>
+
+  <!-- 3 Restaurant Glass Cards -->
+  <g>
+    <rect x="134" y="420" width="320" height="202" rx="20" fill="rgba(19,27,58,0.72)" stroke="rgba(148,163,184,0.18)" stroke-width="1.5" />
+    <rect x="152" y="438" width="284" height="106" rx="14" fill="rgba(251,146,60,0.14)" />
+    <circle cx="294" cy="491" r="34" fill="rgba(251,146,60,0.28)" />
+    <circle cx="294" cy="491" r="18" fill="#fb923c" fill-opacity="0.85" />
+    <rect x="152" y="558" width="142" height="14" rx="7" fill="#e2e8f0" fill-opacity="0.85" />
+    <rect x="152" y="582" width="102" height="10" rx="5" fill="#64748b" fill-opacity="0.7" />
+    <rect x="366" y="556" width="70" height="26" rx="10" fill="rgba(139,92,246,0.28)" stroke="rgba(167,139,250,0.45)" />
+    <text x="401" y="574" text-anchor="middle" fill="#e9d5ff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">4.8 ★</text>
+  </g>
+
+  <g>
+    <rect x="480" y="420" width="320" height="202" rx="20" fill="rgba(19,27,58,0.72)" stroke="rgba(167,139,250,0.3)" stroke-width="1.5" />
+    <rect x="498" y="438" width="284" height="106" rx="14" fill="rgba(139,92,246,0.18)" />
+    <circle cx="640" cy="491" r="34" fill="rgba(168,85,247,0.3)" />
+    <circle cx="640" cy="491" r="18" fill="#a855f7" fill-opacity="0.85" />
+    <rect x="498" y="558" width="156" height="14" rx="7" fill="#e2e8f0" fill-opacity="0.85" />
+    <rect x="498" y="582" width="110" height="10" rx="5" fill="#64748b" fill-opacity="0.7" />
+    <rect x="712" y="556" width="70" height="26" rx="10" fill="rgba(56,189,248,0.2)" stroke="rgba(56,189,248,0.4)" />
+    <text x="747" y="574" text-anchor="middle" fill="#bae6fd" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">4.9 ★</text>
+  </g>
+
+  <g>
+    <rect x="826" y="420" width="320" height="202" rx="20" fill="rgba(19,27,58,0.72)" stroke="rgba(148,163,184,0.18)" stroke-width="1.5" />
+    <rect x="844" y="438" width="284" height="106" rx="14" fill="rgba(56,189,248,0.15)" />
+    <circle cx="986" cy="491" r="34" fill="rgba(56,189,248,0.26)" />
+    <circle cx="986" cy="491" r="18" fill="#38bdf8" fill-opacity="0.85" />
+    <rect x="844" y="558" width="138" height="14" rx="7" fill="#e2e8f0" fill-opacity="0.85" />
+    <rect x="844" y="582" width="96" height="10" rx="5" fill="#64748b" fill-opacity="0.7" />
+    <rect x="1058" y="556" width="70" height="26" rx="10" fill="rgba(74,222,128,0.18)" stroke="rgba(74,222,128,0.4)" />
+    <text x="1093" y="574" text-anchor="middle" fill="#bbf7d0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">4.7 ★</text>
+  </g>
+</svg>

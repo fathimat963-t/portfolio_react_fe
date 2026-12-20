@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#17122e"/>
+      <stop offset="1" stop-color="#0a1730"/>
+    </linearGradient>
+    <linearGradient id="card" x2="1" y2="1">
+      <stop stop-color="#231c42"/>
+      <stop offset="1" stop-color="#111b35"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#c084fc" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#c084fc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="600" rx="28" fill="url(#bg)"/>
+  <circle cx="480" cy="293" r="370" fill="url(#glow)"/>
+  <rect x="34" y="34" width="892" height="532" rx="24" stroke="#c4b5fd" stroke-opacity=".18"/>
+  <rect x="35" y="35" width="890" height="54" rx="23" fill="#080d1b" fill-opacity=".72"/>
+  <circle cx="62" cy="62" r="6" fill="#fb7185"/><circle cx="84" cy="62" r="6" fill="#fbbf24"/><circle cx="106" cy="62" r="6" fill="#34d399"/>
+  <text x="135" y="68" fill="#f8fafc" font-family="Arial,sans-serif" font-size="17" font-weight="700">the quiz club</text>
+  <text x="767" y="66" fill="#c4b5fd" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">ROUND 03 / 10</text>
+  <rect x="222" y="125" width="516" height="394" rx="26" fill="url(#card)" stroke="#a78bfa" stroke-opacity=".32"/>
+  <rect x="258" y="155" width="444" height="6" rx="3" fill="#ffffff" fill-opacity=".1"/>
+  <rect x="258" y="155" width="156" height="6" rx="3" fill="#a78bfa"/>
+  <text x="260" y="202" fill="#c4b5fd" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">QUESTION 03</text>
+  <text x="260" y="249" fill="#f8fafc" font-family="Arial,sans-serif" font-size="24" font-weight="700">Which planet is known as</text>
+  <text x="260" y="281" fill="#f8fafc" font-family="Arial,sans-serif" font-size="24" font-weight="700">the Red Planet?</text>
+  <rect x="258" y="310" width="444" height="43" rx="12" fill="#151d36" stroke="#ffffff" stroke-opacity=".1"/>
+  <circle cx="282" cy="331" r="11" stroke="#64748b" stroke-width="1.5"/><text x="279" y="335" fill="#94a3b8" font-family="Arial,sans-serif" font-size="11">A</text>
+  <text x="308" y="336" fill="#cbd5e1" font-family="Arial,sans-serif" font-size="14">Venus</text>
+  <rect x="258" y="364" width="444" height="43" rx="12" fill="#34d399" fill-opacity=".12" stroke="#34d399" stroke-opacity=".62"/>
+  <circle cx="282" cy="385" r="11" fill="#34d399"/><path d="m277 385 4 4 7-8" stroke="#052e23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="308" y="390" fill="#a7f3d0" font-family="Arial,sans-serif" font-size="14" font-weight="700">Mars</text>
+  <rect x="258" y="418" width="444" height="43" rx="12" fill="#151d36" stroke="#ffffff" stroke-opacity=".1"/>
+  <circle cx="282" cy="439" r="11" stroke="#64748b" stroke-width="1.5"/><text x="279" y="443" fill="#94a3b8" font-family="Arial,sans-serif" font-size="11">C</text>
+  <text x="308" y="444" fill="#cbd5e1" font-family="Arial,sans-serif" font-size="14">Jupiter</text>
+  <rect x="258" y="476" width="444" height="1" fill="#ffffff" fill-opacity=".1"/>
+  <text x="260" y="501" fill="#94a3b8" font-family="Arial,sans-serif" font-size="12">Score: 2 / 3</text>
+  <text x="654" y="501" fill="#c4b5fd" font-family="Arial,sans-serif" font-size="12">Next question →</text>
+</svg>
